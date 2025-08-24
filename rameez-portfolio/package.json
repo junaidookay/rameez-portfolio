@@ -1,0 +1,14 @@
+{
+  "name": "rameez-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./src/styles/tailwind.css -o ./assets/css/main.css --watch",
+    "build": "tailwindcss -i ./src/styles/tailwind.css -o ./assets/css/main.css --minify"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10"
+  }
+}

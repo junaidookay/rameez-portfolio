@@ -1,0 +1,172 @@
+<!-- wp:template-part {"slug":"site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bg-bg text-fg"} -->
+<main id="all-work" class="wp-block-group bg-bg text-fg">
+  <!-- Page intro -->
+  <section class="w-full px-20 pt-12 pb-6">
+    <div class="w-full max-w-[1200px] mx-auto">
+      <!-- Title -->
+      <!-- wp:heading {"level":1,"className":"allwork-title font-semibold tracking-tight"} -->
+      <h1 class="wp-block-heading allwork-title font-semibold tracking-tight">Creating next level<br/>digital products</h1>
+      <!-- /wp:heading -->
+      
+      <!-- Filters -->
+      <div id="allwork-filters" class="mt-6 -mx-2 px-2 flex flex-wrap items-center gap-3 overflow-x-auto">
+        <button type="button" class="filter-chip px-4 py-2 rounded-full border border-black/10 bg-white text-sm text-black" data-filter="all" aria-pressed="true">All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid (Query Loop) -->
+  <section class="w-full px-20 pb-12">
+    <div class="w-full max-w-[1200px] mx-auto">
+      <!-- wp:query {"queryId":3,"query":{"postType":"portfolio","perPage":12,"offset":0,"order":"desc","orderBy":"date","inherit":false}} -->
+      <div class="wp-block-query">
+        <!-- wp:post-template {"className":"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mt-8"} -->
+          <!-- Card -->
+          <!-- wp:group {"className":"work-card rounded-2xl overflow-hidden bg-white"} -->
+          <div class="wp-block-group work-card rounded-2xl overflow-hidden bg-white">
+            <!-- wp:post-featured-image {"isLink":true,"className":"w-full h-auto"} /-->
+            <!-- wp:group {"className":"p-4"} -->
+            <div class="wp-block-group p-4">
+              <!-- wp:post-title {"level":3,"isLink":true,"className":"text-26 font-bold text-black !m-0"} /-->
+              <!-- wp:post-terms {"term":"portfolio_category","className":"work-card-terms text-20 text-black opacity-70 mt-2 uppercase"} /-->
+            </div>
+            <!-- /wp:group -->
+          </div>
+          <!-- /wp:group -->
+        <!-- /wp:post-template -->
+
+        <!-- wp:query-no-results -->
+          <!-- wp:paragraph {"className":"text-black/70"} -->
+          <p class="text-black/70">No projects found yet. Add a few Portfolio posts to see them here.</p>
+          <!-- /wp:paragraph -->
+        <!-- /wp:query-no-results -->
+      </div>
+      <!-- /wp:query -->
+    </div>
+  </section>
+
+  <!-- FAQS section (copied from homepage) -->
+  <section id="faqs" class="wp-block-group bg-[rgba(0,0,0,0.02)] flex flex-col justify-center" style="height: 1000px;">
+    <div class="w-full px-20 py-20">
+      <h2 class="text-100 font-semibold tracking-tight">FAQS</h2>
+
+      <div class="mt-8 space-y-3">
+        <!-- Single FAQ -->
+        <details class="group shadow-sm" style="border-radius:30px;">
+          <summary class="flex cursor-pointer items-center justify-between px-5" style="height:119px; border-radius:30px; background:#FFF;">
+            <span style="color:#000; font-family:Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji'; font-size:28px; font-style:normal; font-weight:500; line-height:normal; letter-spacing:-0.56px;">Do you charge per hour or per project rate?</span>
+            <img src="/wp-content/themes/rameez-portfolio/Rameez%20Assets/weui_arrow-filled.svg" alt="toggle" class="h-4 w-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="mt-3 text-[15px] text-ink/80 leading-7">
+            I usually charge per project. I prefer to fix a price and focus on creating something great instead of counting hours :)
+          </div>
+        </details>
+
+        <details class="group shadow-sm" style="border-radius:30px;">
+          <summary class="flex cursor-pointer items-center justify-between px-5" style="height:119px; border-radius:30px; background:#FFF;">
+            <span style="color:#000; font-family:Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji'; font-size:28px; font-style:normal; font-weight:500; line-height:normal; letter-spacing:-0.56px;">Does working across time zones work for you?</span>
+            <img src="/wp-content/themes/rameez-portfolio/Rameez%20Assets/weui_arrow-filled.svg" alt="toggle" class="h-4 w-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="mt-3 text-[15px] text-ink/80 leading-7">
+            Absolutely. I collaborate with clients globally and set clear overlap hours for smooth communication.
+          </div>
+        </details>
+
+        <details class="group shadow-sm" style="border-radius:30px;">
+          <summary class="flex cursor-pointer items-center justify-between px-5" style="height:119px; border-radius:30px; background:#FFF;">
+            <span style="color:#000; font-family:Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji'; font-size:28px; font-style:normal; font-weight:500; line-height:normal; letter-spacing:-0.56px;">Are daily check-ins part of the plan?</span>
+            <img src="/wp-content/themes/rameez-portfolio/Rameez%20Assets/weui_arrow-filled.svg" alt="toggle" class="h-4 w-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="mt-3 text-[15px] text-ink/80 leading-7">
+            We set up a cadence that fits your team — async updates with Loom/Figma and weekly live reviews are typical.
+          </div>
+        </details>
+
+        <details class="group shadow-sm" style="border-radius:30px;">
+          <summary class="flex cursor-pointer items-center justify-between px-5" style="height:119px; border-radius:30px; background:#FFF;">
+            <span style="color:#000; font-family:Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji'; font-size:28px; font-style:normal; font-weight:500; line-height:normal; letter-spacing:-0.56px;">What type of contract do you normally do with agencies/clients?</span>
+            <img src="/wp-content/themes/rameez-portfolio/Rameez%20Assets/weui_arrow-filled.svg" alt="toggle" class="h-4 w-4 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="mt-3 text-[15px] text-ink/80 leading-7">
+            Fixed-scope projects or monthly retainers depending on needs. Clear milestones, transparent deliverables.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    const filtersEl = document.getElementById('allwork-filters');
+    const CATS_URL = '/wp-json/wp/v2/portfolio_category?per_page=100&orderby=name&order=asc';
+
+    function slugify(s){
+      return (s||'')
+        .toString()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .trim().toLowerCase()
+        .replace(/&/g,'and')
+        .replace(/[^a-z0-9]+/g,'-')
+        .replace(/^-+|-+$/g,'');
+    }
+
+    function setActive(btn){
+      if (!filtersEl) return;
+      filtersEl.querySelectorAll('[data-filter]').forEach(b => {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        b.classList.toggle('bg-black', isActive);
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('border-black', isActive);
+      });
+    }
+
+    function filterCards(slug){
+      const cards = document.querySelectorAll('.work-card');
+      if (!cards) return;
+      const isAll = !slug || slug === 'all';
+      cards.forEach(card => {
+        const termsEl = card.querySelector('.work-card-terms');
+        const text = termsEl ? termsEl.textContent || '' : '';
+        const terms = text.split(',').map(t => slugify(t));
+        const match = isAll ? true : terms.includes(slug);
+        card.style.display = match ? '' : 'none';
+      });
+      // scroll grid into view
+      const grid = document.querySelector('.wp-block-post-template');
+      if (grid) grid.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    async function init(){
+      if (!filtersEl) return;
+      try{
+        const res = await fetch(CATS_URL, { cache: 'no-store' });
+        const cats = await res.json();
+        const items = Array.isArray(cats) ? cats : [];
+        const chips = [{slug:'all', name:'All'}, ...items.map(c => ({slug:c.slug, name:c.name}))]
+          .map(c => `<button type=\"button\" class=\"filter-chip px-4 py-2 rounded-full border border-black/10 bg-white text-sm text-black hover:bg-black hover:text-white transition whitespace-nowrap\" data-filter=\"${c.slug}\" aria-pressed=\"${c.slug==='all'?'true':'false'}\">${c.name}</button>`) 
+          .join('');
+        // Keep the existing All button and append the rest
+        filtersEl.innerHTML = filtersEl.innerHTML + chips.replace(/^[\s\S]*?<button[^>]*>All<\/button>/i, '');
+        const defaultBtn = filtersEl.querySelector('[data-filter="all"]');
+        if (defaultBtn) {
+          defaultBtn.classList.add('bg-black','text-white','border-black');
+        }
+        filtersEl.querySelectorAll('[data-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { setActive(btn); filterCards(btn.dataset.filter); });
+        });
+      }catch(e){
+        console.error('Failed to load categories', e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+  </script>
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

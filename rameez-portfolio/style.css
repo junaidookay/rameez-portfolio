@@ -1,0 +1,456 @@
+/*
+Theme Name: Rameez Portfolio
+Text Domain: rameez-portfolio
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+Description: Block theme for Rameez Portfolio
+Author: Junaid Shafiq
+Author URI: https://www.fiverr.com/oookay
+*/
+
+/*
+  Cleanup: keep only what we need for the single portfolio layout and the full-width white 50/50 section.
+  - Allow alignfull blocks to break out of constrained layouts
+  - Ensure 50/50 split for the full-width Columns block
+  - Remove the unwanted top margin (margin-block-start) applied by core on the alignfull Columns block
+  - Optional: trim inner first/last margins inside columns for a flush look
+*/
+
+/* Allow alignfull and common containers to break out of constrained layout */
+.is-layout-constrained :where(.alignfull, .wp-block-group.alignfull, .wp-block-columns.alignfull) {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Single Portfolio: enforce 50/50 split for full-width Columns */
+/* body.single-portfolio .wp-block-columns.alignfull > .wp-block-column {
+  flex-basis: 50% !important;
+} */
+
+/* Single Portfolio: remove top margin for the full-width Columns when it sits directly under a constrained layout */
+body.single-portfolio :where(.is-layout-constrained) > .wp-block-columns.alignfull {
+  margin-block-start: 0 !important;
+}
+
+/* If wrapped by a Group, also clear the wrapper's top margin when it directly contains an alignfull Columns */
+body.single-portfolio :where(.is-layout-constrained) > .wp-block-group:has(> .wp-block-columns.alignfull) {
+  margin-block-start: 0 !important;
+}
+
+/* Optional: trim inner content edge spacing inside each column for a flush appearance */
+body.single-portfolio .wp-block-columns.alignfull .wp-block-column > *:first-child {
+  margin-block-start: 0 !important;
+}
+body.single-portfolio .wp-block-columns.alignfull .wp-block-column > *:last-child {
+  margin-bottom: 0 !important;
+  margin-block-end: 0 !important;
+}
+
+div.wp-block-group.alignfull.w-full.min-h-screen.relative.text-white.has-background.is-layout-flow.wp-block-group-is-layout-flow, div.wp-block-group.alignfull.has-background.is-layout-flow.wp-block-group-is-layout-flow {
+  margin-block-start: 0 !important;
+}
+
+h1.inspiration-text {
+  width: 1194px;
+  max-width: 100%;
+  margin: 0 auto; /* center the block horizontally */
+  text-align: center; /* ensure text stays centered inside */
+}
+
+h1.inspiration-text {
+  margin-top: 100px !important;
+}
+
+div.wp-block-columns.alignfull.are-vertically-aligned-center.inspiration-text.is-layout-flex.wp-container-core-columns-is-layout-c1ef38ae.wp-block-columns-is-layout-flex {
+  margin-top: 100px !important;
+}
+
+
+div.wp-container-core-group-is-layout-1df1e54c, div.wp-container-core-group-is-layout-f6f8c0cc, div.wp-container-core-group-is-layout-21d7e650 { 
+      margin-block-start: 0px !important;
+}
+
+/* Larsseit webfonts served from project assets - mapped to available files */
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitThin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitLight.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitMedium.otf') format('opentype');
+  font-weight: 400; /* Map Regular to Medium since Regular file isn't present */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitMedium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitBold.otf') format('opentype');
+  font-weight: 600; /* Map SemiBold to Bold as a close alternative */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitBold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: url('./Rameez Assets/Fonts/LarsseitExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: local('Larsseit Regular'), local('Larsseit-Regular'), local('Larsseit');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: local('Larsseit Medium'), local('Larsseit-Medium'), local('Larsseit');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: local('Larsseit SemiBold'), local('Larsseit-SemiBold'), local('Larsseit');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Larsseit';
+  src: local('Larsseit Bold'), local('Larsseit-Bold'), local('Larsseit');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Up Next heading (single-portfolio) — Figma specs (responsive) */
+body.single-portfolio .up-next-title {
+  font-family: Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(42px, 8vw, 129.251px);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: clamp(-1px, -0.35vw, -3.878px);
+  background: linear-gradient(92deg, #000 -3.08%, #6C6C6C 97.15%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+figure.banner-hero-image.wp-block-post-featured-image {
+      margin-block-start: 0px !important;
+}
+
+/* --- Single Portfolio mobile overrides (global) --- */
+@media (max-width: 768px) {
+  /* Featured image: avoid cropping on phones */
+  body.single-portfolio .wp-block-post-featured-image img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    max-height: 70vh;
+    display: block;
+  }
+
+  /* Prevent overly tall full-screen sections from content */
+  body.single-portfolio .min-h-screen { min-height: auto !important; }
+
+  /* General image safety on phones */
+  body.single-portfolio .wp-block-image img { width: 100%; height: auto; object-fit: contain; }
+
+  /* SPECIFIC images (by intrinsic dimensions) */
+  /* Side image 429x595 — keep smaller to avoid pixelation */
+  body.single-portfolio img[width="429"][height="595"] {
+    width: auto !important;
+    max-width: min(85vw, 380px) !important;
+    height: auto !important;
+    display: block;
+    margin-inline: auto;
+  }
+
+  /* Icons 79x80 — reduce size so they’re not oversized */
+ /* body.single-portfolio img[width="79"][height="80"] {
+    width: 48px !important;
+    height: auto !important;
+  } */
+
+  /* Cards 235x283 — show two per row */
+  body.single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  /* body.single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) > .wp-block-column {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  } */
+  /* body.single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) img {
+    width: min(45vw, 180px) !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+  } */
+
+  /* Compress headings/paragraphs that use manual <br> on phones */
+  /* body.single-portfolio h2 br,
+  body.single-portfolio p br { display: none; } */
+
+  /* Slightly reduce sizes for better fit */
+  body.single-portfolio h2 { font-size: clamp(18px, 5vw, 26px); line-height: 1.15; letter-spacing: 0.5px; }
+  body.single-portfolio p:has(br) { font-size: 15px; line-height: 1.4; }
+}
+/* --- End Single Portfolio mobile overrides --- */
+
+/* --- Fallbacks for Single Portfolio mobile overrides --- */
+@media (max-width: 768px) {
+  /* If body has different class combos (common in WP): */
+  body.single.post-type-portfolio .wp-block-post-featured-image img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    max-height: 70vh;
+    display: block;
+  }
+
+  h2.one-stop-shop-text, h2.get-everything-done-text {
+    padding-left: 2rem;
+  }
+
+  h2.get-everything-done-text {
+    color: white;
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+
+  /* Prevent overly tall full-screen sections */
+  body.single.post-type-portfolio .min-h-screen { min-height: auto !important; }
+
+  /* Side image 429x595 */
+  body.single.post-type-portfolio img[width="429"][height="595"] {
+    width: auto !important;
+    max-width: min(85vw, 380px) !important;
+    height: auto !important;
+    display: block;
+    margin-inline: auto;
+  }
+
+  /* Icons 79x80 */
+  body.single.post-type-portfolio img[width="79"][height="80"] {
+    width: 48px !important;
+    height: auto !important;
+  }
+
+  /* Two-per-row fallback for columns if :has() unsupported: target columns with many children */
+  body.single.post-type-portfolio .wp-block-columns.alignfull > .wp-block-column {
+    /* Let columns wrap into two-per-row where content is narrow like cards */
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  body.single.post-type-portfolio .wp-block-columns { flex-wrap: wrap; gap: 16px; }
+
+  /* Generic: images inside columns shouldn’t overflow */
+  body.single.post-type-portfolio .wp-block-columns img { width: 100%; height: auto; }
+
+  /* Hide manual <br> on h2/p */
+  body.single.post-type-portfolio h2 br,
+  body.single.post-type-portfolio p br { display: none; }
+
+
+}
+ 
+div.featured-artists-images { 
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+  min-height: auto !important;
+}
+
+/* Mobile: footer email and tagline sizing */
+@media (max-width: 768px) {
+  /* Email address size on phones */
+  footer.wp-block-group.bg-footer .mt-2.font-semibold.tracking-tight {
+    font-size: 44.629px !important;
+    line-height: 1.05;
+  }
+  /* "Your turn to say hi" tagline size on phones */
+  footer.wp-block-group.bg-footer .flex.flex-col > .w-full:first-child > p:first-of-type {
+    font-size: 22px !important;
+    line-height: 1.2;
+  }
+}
+
+/* Mobile: Up Next tile sizing and typography */
+@media (max-width: 768px) {
+  #single-portfolio .up-next-tile {
+    width: min(100%, 376px);
+    height: 358.312px !important; /* override inline height */
+    margin: 0 auto; /* center tile */
+    border-radius: 30px; /* keep rounded corners */
+  }
+  #single-portfolio .up-next-tile img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  #single-portfolio .up-next-tile h4 {
+    font-size: 30px !important;
+    line-height: 1.1;
+  }
+  #single-portfolio .up-next-tile .mt-1 {
+    font-size: 16px !important;
+    line-height: 1.2;
+  }
+}
+
+/* Mobile: scale down Zoningo section image so it’s not oversized on phones */
+@media (max-width: 768px) {
+  .wp-block-columns.alignfull .wp-block-column.has-dark-background-color figure.wp-block-image img.wp-image-23 {
+    width: 100% !important;
+    max-width: 320px !important; /* cap size on phones */
+    height: auto !important;
+    display: block;
+    margin: 0 auto; /* center within column */
+  }
+}
+/* Mobile: fix banner hero image to 358px height per Figma */
+@media (max-width: 768px) {
+  body.single-portfolio figure.banner-hero-image.wp-block-post-featured-image,
+  body.single.post-type-portfolio figure.banner-hero-image.wp-block-post-featured-image {
+    height: 358px !important;
+    min-height: 358px !important;
+    max-height: 358px !important;
+    overflow: hidden;
+  }
+  body.single-portfolio figure.banner-hero-image.wp-block-post-featured-image img,
+  body.single.post-type-portfolio figure.banner-hero-image.wp-block-post-featured-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block;
+  }
+}
+
+/* All Work filters – responsive sizing */
+@media (max-width: 1024px) {
+  #allwork-filters .filter-chip { height: 56px !important; padding: 12px 20px !important; border-radius: 40px !important; align-items: center !important; justify-content: center !important; }
+  #allwork-filters .filter-chip .filter-chip-label { font-size: 18px !important; letter-spacing: -0.3px; line-height: 1.1 !important; height: auto !important; display: inline-block; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  #allwork-filters { gap: 8px !important; }
+  #allwork-filters .filter-chip { height: 38px !important; padding: 0 12px !important; border-radius: 9999px !important; align-items: center !important; justify-content: center !important; }
+  #allwork-filters .filter-chip .filter-chip-label { font-size: 14px !important; letter-spacing: -0.2px; line-height: 1.1 !important; height: auto !important; display: inline-block; text-align: center; }
+}
+
+@media (max-width: 375px) {
+  #allwork-filters .filter-chip { height: 34px !important; padding: 0 10px !important; }
+  #allwork-filters .filter-chip .filter-chip-label { font-size: 13px !important; }
+}
+/* All Work grid – uniform card image height on mobile */
+@media (max-width: 768px) {
+  /* WP Query Loop cards */
+  #all-work .work-card .wp-block-post-featured-image {
+    width: 100%;
+    aspect-ratio: 2 / 1; /* consistent, tall-enough crop for phones */
+    overflow: hidden;
+  }
+  #all-work .work-card .wp-block-post-featured-image > a,
+  #all-work .work-card .wp-block-post-featured-image > img { display: block; width: 100%; height: 100%; }
+  #all-work .work-card .wp-block-post-featured-image img { width: 100%; height: 100% !important; object-fit: cover !important; }
+
+  /* JSON-built demo grid (if used) */
+  #allwork-grid a > img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+}
+
+/* Mobile: enforce 438px height for All Work thumbnails */
+@media (max-width: 768px) {
+  #all-work .work-card .wp-block-post-featured-image,
+  #all-work .work-card .wp-block-post-featured-image img,
+  #allwork-grid a > img {
+    width: 100%;
+    height: 438px !important; /* uniform visual height */
+    min-height: 438px !important; /* meet "at least" requirement */
+    object-fit: cover;
+    object-position: center;
+    aspect-ratio: auto !important; /* override any prior aspect-ratio */
+    display: block;
+    border-radius: 30px;
+  }
+}
+
+/* Mobile header spacing and social link sizing */
+@media (max-width: 768px) {
+  /* Reduce header container left/right padding from 5rem to 2rem */
+  header#top > div {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+
+  /* Ensure Dribbble and Behance labels are 1rem on mobile */
+  header#top a[href*="dribbble"],
+  header#top a[href*="behance"] {
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+  }
+}
+
+
+
+/* Desktop: standardize All Work thumbnails to 838x799 aspect ratio */
+@media (min-width: 1025px) {
+  /* Gutenberg query loop cards */
+  #all-work .work-card .wp-block-post-featured-image {
+    width: 100%;
+    aspect-ratio: 838 / 799;
+    display: block;
+    overflow: hidden;
+    border-radius: 30px;
+  }
+  #all-work .work-card .wp-block-post-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 30px;
+  }
+
+  /* Legacy/demo JSON grid fallback: match same ratio */
+  #allwork-grid a > img {
+    width: 100%;
+    aspect-ratio: 838 / 799;
+    height: auto; /* derived from aspect-ratio */
+    object-fit: cover;
+    display: block;
+    border-radius: 30px;
+  }
+}

@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bg-bg text-fg"} -->
+<main class="wp-block-group bg-bg text-fg">
+  <!-- wp:group {"className":"w-full px-20 pt-12 pb-6"} -->
+  <section class="wp-block-group w-full px-20 pt-12 pb-6">
+    <div class="w-full max-w-[1200px] mx-auto">
+      <!-- wp:heading {"level":1,"className":"font-semibold tracking-tight"} -->
+      <h1 class="wp-block-heading font-semibold tracking-tight">Archive</h1>
+      <!-- /wp:heading -->
+    </div>
+  </section>
+  <!-- /wp:group -->
+
+  <!-- wp:group {"className":"w-full px-20 pb-12"} -->
+  <section class="wp-block-group w-full px-20 pb-12">
+    <div class="w-full max-w-[1200px] mx-auto">
+      <!-- wp:query {"queryId":2001,"query":{"perPage":12,"pages":0,"offset":0,"postType":"any","order":"desc","orderBy":"date","inherit":true}} -->
+      <div class="wp-block-query">
+        <!-- wp:post-template {"className":"grid grid-cols-1 sm:grid-cols-2 gap-8"} -->
+          <!-- wp:group {"className":"rounded-2xl overflow-hidden bg-white"} -->
+          <div class="wp-block-group rounded-2xl overflow-hidden bg-white">
+            <!-- wp:post-featured-image {"isLink":true,"className":"w-full h-auto"} /-->
+            <!-- wp:group {"className":"p-4"} -->
+            <div class="wp-block-group p-4">
+              <!-- wp:post-title {"level":3,"isLink":true,"className":"text-26 font-bold text-black !m-0"} /-->
+              <!-- wp:post-excerpt {"moreText":"Read more","className":"text-20 text-black opacity-70 mt-2"} /-->
+            </div>
+            <!-- /wp:group -->
+          </div>
+          <!-- /wp:group -->
+        <!-- /wp:post-template -->
+
+        <!-- wp:query-no-results -->
+          <!-- wp:paragraph {"className":"text-black/70"} -->
+          <p class="text-black/70">No entries found.</p>
+          <!-- /wp:paragraph -->
+        <!-- /wp:query-no-results -->
+      </div>
+      <!-- /wp:query -->
+    </div>
+  </section>
+  <!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

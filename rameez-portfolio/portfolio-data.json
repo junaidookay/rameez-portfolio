@@ -1,0 +1,120 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "HIVE STRATEGY",
+      "category": "saas",
+      "categories": ["saas"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Homepage%20project%20Cards/hive-strategy-card.png",
+      "link": "#",
+      "description": "Strategic SaaS platform for enterprise solutions"
+    },
+    {
+      "id": 2,
+      "title": "FURRY FELONS",
+      "category": "non-profit",
+      "categories": ["non-profit"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Homepage%20project%20Cards/furry-felons-card.png",
+      "link": "#",
+      "description": "Animal rescue non-profit platform"
+    },
+    {
+      "id": 3,
+      "title": "WORKOUT ONLINE",
+      "category": "saas",
+      "categories": ["saas"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Homepage%20project%20Cards/workout-online-card.png",
+      "link": "#",
+      "description": "Fitness and wellness SaaS application"
+    },
+    {
+      "id": 4,
+      "title": "TASKWISE",
+      "category": "saas",
+      "categories": ["saas"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Homepage%20project%20Cards/taskwise-card.png",
+      "link": "#",
+      "description": "Project management and productivity tools"
+    },
+    {
+      "id": 5,
+      "title": "ZONINGO",
+      "category": "entertainment",
+      "categories": ["entertainment"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/featured%20project%20zoningo.png",
+      "link": "#",
+      "description": "Entertainment and gaming platform"
+    },
+    {
+      "id": 6,
+      "title": "JACKCREDIT",
+      "category": "fintech",
+      "categories": ["fintech"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/jackcredit-featured-image.png",
+      "link": "#",
+      "description": "Financial technology and credit solutions"
+    },
+    {
+      "id": 7,
+      "title": "LUMINOUS",
+      "category": "ecommerce",
+      "categories": ["ecommerce"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/featured%20project%20luminous.png",
+      "link": "#",
+      "description": "E-commerce platform and marketplace solution"
+    },
+    {
+      "id": 8,
+      "title": "GUESTHOOK",
+      "category": "saas",
+      "categories": ["saas"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Rectangle%204473.png",
+      "link": "#",
+      "description": "Guest management and booking platform"
+    },
+    {
+      "id": 9,
+      "title": "ANDES PRODUCTIONS",
+      "category": "entertainment",
+      "categories": ["entertainment"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Rectangle%204474.png",
+      "link": "#",
+      "description": "Creative production and media entertainment"
+    },
+    {
+      "id": 10,
+      "title": "CANINE RESCUE",
+      "category": "non-profit",
+      "categories": ["non-profit"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Rectangle%204475.png",
+      "link": "#",
+      "description": "Dog rescue and adoption non-profit"
+    },
+    {
+      "id": 11,
+      "title": "TECHFLOW",
+      "category": "saas",
+      "categories": ["saas"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Rectangle%204476.png",
+      "link": "#",
+      "description": "Technical workflow automation platform"
+    },
+    {
+      "id": 12,
+      "title": "PAYSTREAM",
+      "category": "fintech",
+      "categories": ["fintech"],
+      "image": "/wp-content/themes/rameez-portfolio/Rameez%20Assets/Rectangle%204477.png",
+      "link": "#",
+      "description": "Payment processing and financial services"
+    }
+  ],
+  "categories": [
+    {"slug": "all", "name": "All"},
+    {"slug": "entertainment", "name": "Entertainment"},
+    {"slug": "saas", "name": "SaaS"},
+    {"slug": "non-profit", "name": "Non Profit"},
+    {"slug": "ecommerce", "name": "E‑Commerce"},
+    {"slug": "fintech", "name": "FinTech"}
+  ]
+}

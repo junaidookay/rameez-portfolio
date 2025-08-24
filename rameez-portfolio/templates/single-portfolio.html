@@ -1,0 +1,150 @@
+<!-- wp:template-part {"slug":"site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bg-bg text-fg","layout":{"type":"flow"}} -->
+<main id="single-portfolio" class="wp-block-group is-layout-flow bg-bg text-fg">
+  <!-- Title + Category (center) -->
+  <section class="w-full px-20 pt-24 pb-12 text-center">
+    <!-- wp:post-title {"textAlign":"center","level":1,"className":"font-semibold tracking-tight project-top-title"} /-->
+    <!-- wp:post-terms {"term":"portfolio_category","className":"project-top-category mt-2 uppercase"} /-->
+  </section>
+
+  <!-- Full-width Banner with custom cursor (Visit Website) -->
+  <section class="w-full px-20 pb-16">
+    <!-- wp:group {"className":"block relative overflow-hidden banner-hero","style":{"border":{"radius":"50px"},"dimensions":{"minHeight":"808px"}},"metadata":{"name":"Banner Link"}} -->
+    <div class="wp-block-group block relative overflow-hidden banner-hero" style="border-radius:50px;min-height:808px">
+      <!-- wp:shortcode -->
+      [rp_portfolio_banner_link]
+      <!-- /wp:shortcode -->
+      <!-- wp:post-featured-image {"className":"banner-hero-image"} /-->
+    </div>
+    <!-- /wp:group -->
+  </section>
+
+  <!-- Radiant Title (center) -->
+  <section class="w-full px-20 pb-12 text-center">
+  <h2 class="font-bold" style="width:min(100%, 865px); flex-shrink:0; margin:0 auto; text-align:center; font-size:clamp(28px, 8vw, 90px); font-style:normal; font-weight:700; line-height:1.05; letter-spacing:clamp(-0.8px, -0.4vw, -2.7px); text-transform:uppercase; background: linear-gradient(90deg, #7E56E6 0%, #4671F8 100%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; padding-top:clamp(2rem, 8vw, 6rem); padding-bottom:clamp(2rem, 8vw, 6rem);">Revamping Music Distribution</h2>
+  </section>
+  <!-- Radiant Title removed to avoid duplication with editor content -->
+
+   <!-- Top Dark Section (full-width) -->
+   <!-- wp:group {"align":"full","style":{"color":{"background":"#0d0d0d"}},"metadata":{"name":"Top Dark Section"}} -->
+   <!-- /wp:group -->
+
+  <!-- Project Content (between dark sections). Use Full width (alignfull) on blocks like Columns to span 100% width. -->
+  <!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+
+  <!-- Bottom Dark Section (full-width) -->
+  <!-- wp:group {"align":"full","style":{"color":{"background":"#0d0d0d"}},"metadata":{"name":"Bottom Dark Section"}} -->
+  <!-- /wp:group -->
+
+  <!-- Up Next (white background) -->
+  <section class="w-full bg-white px-20 py-20">
+    <h3 class="up-next-title text-4xl font-semibold mb-8" style="padding-bottom: 5rem;">Up Next</h3>
+    <!-- wp:shortcode -->
+    [rp_portfolio_up_next]
+    <!-- /wp:shortcode -->
+  </section>
+
+  <!-- Custom styles for this template -->
+  <style>
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    /* Custom round cursor for elements marked with data-cursor="visit" */
+    .cursor-visit { position:fixed; top:0; left:0; width:140px; height:140px; border-radius:9999px; transform:translate(-50%, -50%); pointer-events:none; display:none; align-items:center; justify-content:center; font-family:Larsseit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; font-size:18px; font-weight:600; color:#fff; background:rgba(0,0,0,0.8); z-index:9999; }
+    [data-cursor="visit"] { cursor:none; }
+    @media (max-width: 1024px){ [data-cursor="visit"] { cursor:auto; } .cursor-visit{ display:none !important; } }
+
+    /* Top H1 Project Title (wp:post-title) per Figma specs */
+    .project-top-title{ font-size:87.71px; font-style:normal; font-weight:700; line-height:normal; letter-spacing:-4.385px; background: linear-gradient(92deg, #000 -3.08%, #6C6C6C 97.15%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+    /* Category under title (wp:post-terms) per Figma specs */
+    .project-top-category{ color:#000; font-size:20px; font-style:normal; font-weight:400; line-height:normal; opacity:0.7; }
+    .project-top-category a{ color:inherit; text-decoration:none; }
+
+    /* Banner: exact height and image fit (cover inside 808px) */
+    .banner-hero { height:808px; background:#fff; }
+    .banner-hero p { margin: 0; }
+    .banner-hero figure { margin: 0; }
+    .banner-hero .wp-block-post-featured-image,
+    .banner-hero .wp-block-post-featured-image img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+
+    /* Align columns content vertically on large screens */
+    #single-portfolio .wp-block-columns.alignfull { align-items: center; }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      /* Banner: avoid side cropping and reduce height on small screens */
+     .banner-hero { height:auto; min-height:0; }
+     .banner-hero { height:auto !important; min-height:0 !important; }
+     .banner-hero .wp-block-post-featured-image,
+     .banner-hero .wp-block-post-featured-image img { height:auto; object-fit:contain; }
+     .banner-hero .wp-block-post-featured-image,
+     .banner-hero .wp-block-post-featured-image img { width:100% !important; height:auto !important; object-fit:contain !important; object-position:center center !important; max-height:70vh; }
+
+      /* Prevent overly tall full-screen sections */
+      #single-portfolio .min-h-screen { min-height:auto !important; }
+
+      /* Columns: spacing, padding and image sizing */
+      #single-portfolio .wp-block-columns.alignfull { gap:16px; }
+      #single-portfolio .wp-block-column[style*="padding:40px"] { padding:20px !important; }
+      #single-portfolio .wp-block-spacer[style*="height:100px"] { height:24px !important; }
+      #single-portfolio .wp-block-image img { width:100%; height:auto; object-fit:contain; }
+
++      /* SPECIFIC: Side image 429x595 — keep smaller on phones to avoid pixelation */
++      #single-portfolio img[width="429"][height="595"] { width:auto !important; max-width:min(85vw, 380px) !important; height:auto !important; display:block; margin-inline:auto; }
++
++      /* SPECIFIC: 79x80 icons — shrink on phones */
++      #single-portfolio img[width="79"][height="80"] { width:48px !important; height:auto !important; }
++
++      /* SPECIFIC: Make 235x283 items two per row on phones */
++      #single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) { display:flex; flex-wrap:wrap; gap:16px; }
++      #single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) > .wp-block-column { flex:0 0 50% !important; max-width:50% !important; }
++      #single-portfolio .wp-block-columns:has(img[width="235"][height="283"]) img { width:min(45vw, 180px) !important; height:auto !important; display:block; margin:0 auto; }
++
++      /* TYPOGRAPHY: compress long headings/paragraphs with manual <br> to two lines on phones */
++      #single-portfolio .everything-done-text { font-size:clamp(18px, 5vw, 26px) !important; letter-spacing:0.5px !important; line-height:1.15 !important; }
++      #single-portfolio .everything-done-text br { display:none; }
++
++      #single-portfolio .distribute-music-text { font-size:clamp(18px, 5vw, 26px) !important; letter-spacing:0.8px !important; line-height:1.2 !important; }
++      #single-portfolio .distribute-music-text br { display:none; }
++
++      /* Any paragraph that contains <br> — reduce size and remove forced breaks */
++      #single-portfolio p:has(br) { font-size:15px !important; line-height:1.4 !important; }
++      #single-portfolio p:has(br) br { display:none; }
+     }
+
+     @media (min-width: 769px) and (max-width: 1024px) {
+       /* Tablet: slightly reduce banner height and large sections */
+       .banner-hero { height:60vh; min-height:480px; }
+       #single-portfolio .min-h-screen { min-height:70vh; }
+     }
+   </style>
+
+  <!-- Custom script for the cursor -->
+  <script>
+    (function(){
+      function initVisitCursor(){
+        const targets = document.querySelectorAll('[data-cursor="visit"]');
+        if (!targets.length) return;
+        let cursor = document.createElement('div');
+        cursor.className = 'cursor-visit';
+        cursor.textContent = 'Visit Website';
+        document.body.appendChild(cursor);
+
+        let active = false;
+        targets.forEach(t => {
+          t.addEventListener('mouseenter', () => { active = true; cursor.style.display='flex'; });
+          t.addEventListener('mouseleave', () => { active = false; cursor.style.display='none'; });
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!active) return;
+          cursor.style.top = e.clientY + 'px';
+          cursor.style.left = e.clientX + 'px';
+        });
+      }
+      document.addEventListener('DOMContentLoaded', initVisitCursor);
+    })();
+  </script>
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->
